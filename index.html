@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D1 Competition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+  <div class="background-animation"></div>
+  <canvas id="trail-canvas"></canvas>
+  <div class="scan-line"></div>
+
+  <header>
+    <div class="logo">D<sup>1</sup></div>
+    <nav>
+      <a onclick="nav('home')" id="nav-home" class="active">Home</a>
+      <a onclick="nav('about')" id="nav-about">About Me</a>
+      <a onclick="nav('robot')" id="nav-robot">Robot</a>
+      <a onclick="nav('contact')" id="nav-contact">Contact</a>
+    </nav>
+  </header>
+
+  <div id="home" class="page active">
+    <div class="d1-big">D<sup>1</sup></div>
+    <div class="cd-label">Competition starts in</div>
+    <div class="cd-row">
+      <div class="cd-box"><span class="cd-num" id="cd-d">00</span><div class="cd-unit">Days</div></div>
+      <div class="cd-box"><span class="cd-num" id="cd-h">00</span><div class="cd-unit">Hours</div></div>
+      <div class="cd-box"><span class="cd-num" id="cd-m">00</span><div class="cd-unit">Min</div></div>
+      <div class="cd-box"><span class="cd-num" id="cd-s">00</span><div class="cd-unit">Sec</div></div>
+    </div>
+    <div class="event-badge">April 24, 2026 · 10:00 AM</div>
+  </div>
+
+  <div id="about" class="page">
+    <div class="about-card">
+      <div class="section-label">// About me</div>
+      <div class="arow"><span class="akey">Name</span><span class="aval">Daniel Konečný</span></div>
+      <div class="arow"><span class="akey">Role</span><span class="aval">All of them</span></div>
+      <div class="arow"><span class="akey">School</span><span class="aval">SPŠE Hálova 16</span></div>
+      <div class="arow"><span class="akey">Hobbies</span><span class="aval">Robotics, programming, electrotechnics</span></div>
+      <div class="arow"><span class="akey">Status</span><span class="aval status-green">◉ COMPETITION READY</span></div>
+      <p class="about-bio">Hello, my name is Daniel, and I’m from Team D1. The name choice is quite simple—it comes from the first letter of my name and the number 1, representing being a solo team. It can also refer to the D1 highway, symbolizing speed.<br>I study at Hálova and I’m currently in my second year, although I’m only 16 since I started school a bit earlier than usual.<br>In Road2FEI, I’m aiming to place either first or second so I can earn the necessary points to get into college.</p>
+    </div>
+  </div>
+
+  <div id="robot" class="page">
+    <div class="carousel-wrap">
+      <div class="car-track" id="carTrack">
+        <div class="car-slide"><div class="ph" style="background:linear-gradient(135deg,#030a1f 0%,#071530 100%)"><div class="ph-icon">🤖</div><div class="ph-num">[ ROBOT PHOTO 01 ]</div></div></div>
+        <div class="car-slide"><div class="ph" style="background:linear-gradient(135deg,#050d22 0%,#0a1a35 100%)"><div class="ph-icon">⚙</div><div class="ph-num">[ ROBOT PHOTO 02 ]</div></div></div>
+        <div class="car-slide"><div class="ph" style="background:linear-gradient(135deg,#040b1e 0%,#091528 100%)"><div class="ph-icon">🔩</div><div class="ph-num">[ ROBOT PHOTO 03 ]</div></div></div>
+        <div class="car-slide"><div class="ph" style="background:linear-gradient(135deg,#060e25 0%,#0c1c38 100%)"><div class="ph-icon">💡</div><div class="ph-num">[ ROBOT PHOTO 04 ]</div></div></div>
+      </div>
+      <button class="car-btn prev" onclick="move(-1)">&#8249;</button>
+      <button class="car-btn next" onclick="move(1)">&#8250;</button>
+    </div>
+    <div class="car-dots" id="carDots"></div>
+    <div class="robot-info"></div>
+  </div>
+
+  <div id="contact" class="page">
+    <div class="contact-card">
+      <div class="section-label">//Contacts</div>
+      <div class="citem"><div class="cicon">IG</div><div><div class="chandle"><a href="https://www.instagram.com/team__d1" target="_blank" rel="noopener noreferrer">@team__d1</a></div></div></div>
+      <div class="citem"><div class="cicon">FB</div><div><div class="chandle"><a href="https://www.facebook.com/profile.php?id=61565277582122" target="_blank" rel="noopener noreferrer">team.D1</a></div></div></div>
+      <div class="citem"><div class="cicon">DC</div><div><div class="chandle"><button type="button" class="copy-link" data-copy="__danciii__">__danciii__</button></div></div></div>
+      <div class="citem"><div class="cicon">📍</div><div><div class="chandle"><a href="https://www.google.com/maps/place/Stredn%C3%A1+priemyseln%C3%A1+%C5%A1kola+elektrotechnick%C3%A1/@48.1209896,17.1020203,17z/data=!3m1!4b1!4m6!3m5!1s0x476c899fd4718761:0xdddf2760e8466359!8m2!3d48.120986!4d17.1045952!16s%2Fg%2F1tfzqqc_?entry=ttu&g_ep=EgoyMDI2MDQyMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">SPŠE Hálova 16, Bratislava</a></div></div></div>
+      <div class="citem"><div class="cicon">✉</div><div><div class="chandle"><a href="mailto:daniel.konecny09@gmail.com">daniel.konecny09@gmail.com</a></div></div></div>
+      <div class="citem"><div class="cicon">🏫</div><div><div class="chandle"><a href="mailto:daniel.konecny@spsehalova.sk">daniel.konecny@spsehalova.sk</a></div></div></div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<div id="copy-toast" class="toast" aria-live="polite"></div>
+</body>
+
+</html>
